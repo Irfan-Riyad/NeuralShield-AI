@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NeuralShield AI - Intelligent Real-Time Anomaly Detection & Predictive Analytics Platform powered by ensemble ML models.">
+    <title>NeuralShield AI — Real-Time Anomaly Detection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Animated background -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-brand">
+            <div class="brand-icon">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                    <path d="M14 2L2 8v12l12 6 12-6V8L14 2z" stroke="url(#grad1)" stroke-width="2" fill="none"/>
+                    <path d="M14 8L8 11v6l6 3 6-3v-6l-6-3z" fill="url(#grad1)" opacity="0.3"/>
+                    <circle cx="14" cy="14" r="3" fill="url(#grad1)"/>
+                    <defs>
+                        <linearGradient id="grad1" x1="0" y1="0" x2="28" y2="28">
+                            <stop offset="0%" stop-color="#06d6a0"/>
+                            <stop offset="100%" stop-color="#6c63ff"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <span class="brand-text">NeuralShield<span class="brand-ai">AI</span></span>
+        </div>
+        <div class="nav-links">
+            <a href="#dashboard" class="nav-link active">Dashboard</a>
+            <a href="#playground" class="nav-link">API Playground</a>
+            <a href="/docs" class="nav-link" target="_blank">API Docs</a>
+        </div>
+        <div class="nav-status">
+            <div class="status-dot" id="statusDot"></div>
+            <span class="status-text" id="statusText">Connecting...</span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-pulse"></span>
+                AI-Powered Security
+            </div>
+            <h1 class="hero-title">
+                Real-Time <span class="gradient-text">Anomaly Detection</span>
+                <br>& Predictive Analytics
+            </h1>
+            <p class="hero-subtitle">
+                Enterprise-grade ML platform powered by ensemble models — Isolation Forest & LSTM Autoencoder —
+                detecting threats and forecasting patterns in real-time.
+            </p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-value" id="statProcessed">0</span>
+                    <span class="stat-label">Points Processed</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="statAnomalies">0</span>
+                    <span class="stat-label">Anomalies Detected</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="statUptime">0s</span>
+                    <span class="stat-label">Model Uptime</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="statLatency">0ms</span>
+                    <span class="stat-label">Avg Latency</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard -->
+    <main class="dashboard" id="dashboard">
+        <!-- Real-time Chart Section -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+                    Live Data Stream
+                </h2>
+                <div class="section-controls">
+                    <button class="btn btn-sm btn-ghost" id="btnPause">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                        Pause
+                    </button>
+                    <button class="btn btn-sm btn-ghost" id="btnReset">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1,4 1,10 7,10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                        Reset
+                    </button>
+                </div>
+            </div>
+            <div class="chart-container glass-card">
+                <canvas id="liveChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Metrics Grid -->
+        <section class="section">
+            <div class="metrics-grid">
+                <!-- Anomaly Detection Card -->
+                <div class="metric-card glass-card anomaly-card">
+                    <div class="metric-header">
+                        <div class="metric-icon anomaly-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                        </div>
+                        <span class="metric-badge" id="riskBadge">Low Risk</span>
+                    </div>
+                    <h3 class="metric-title">Anomaly Score</h3>
+                    <div class="metric-value-large" id="currentAnomalyScore">0.00</div>
+                    <div class="anomaly-bar">
+                        <div class="anomaly-bar-fill" id="anomalyBarFill" style="width: 0%"></div>
+                    </div>
+                    <div class="anomaly-bar-labels">
+                        <span>Normal</span>
+                        <span>Critical</span>
+                    </div>
+                </div>
+
+                <!-- Forecast Card -->
+                <div class="metric-card glass-card forecast-card">
+                    <div class="metric-header">
+                        <div class="metric-icon forecast-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23,6 13.5,15.5 8.5,10.5 1,18"/><polyline points="17,6 23,6 23,12"/></svg>
+                        </div>
+                        <span class="metric-badge badge-info">Forecasting</span>
+                    </div>
+                    <h3 class="metric-title">Next Predicted Value</h3>
+                    <div class="metric-value-large" id="nextPrediction">--</div>
+                    <div class="forecast-mini-chart">
+                        <canvas id="forecastMiniChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Model Health Card -->
+                <div class="metric-card glass-card health-card">
+                    <div class="metric-header">
+                        <div class="metric-icon health-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                        </div>
+                        <span class="metric-badge badge-success" id="modelStatusBadge">Healthy</span>
+                    </div>
+                    <h3 class="metric-title">Model Health</h3>
+                    <div class="health-details">
+                        <div class="health-row">
+                            <span>Version</span>
+                            <span id="modelVersion">--</span>
+                        </div>
+                        <div class="health-row">
+                            <span>MAE</span>
+                            <span id="modelMAE">--</span>
+                        </div>
+                        <div class="health-row">
+                            <span>RMSE</span>
+                            <span id="modelRMSE">--</span>
+                        </div>
+                        <div class="health-row">
+                            <span>Total Versions</span>
+                            <span id="totalVersions">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Anomalies Card -->
+                <div class="metric-card glass-card events-card">
+                    <div class="metric-header">
+                        <div class="metric-icon events-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+                        </div>
+                        <span class="metric-badge badge-warning" id="eventCount">0 Events</span>
+                    </div>
+                    <h3 class="metric-title">Recent Anomaly Events</h3>
+                    <div class="events-list" id="eventsList">
+                        <div class="event-empty">No anomalies detected yet</div>
+                    </div>
+                </div>
+
+                <!-- AI Diagnostics Card -->
+                <div class="metric-card glass-card ai-card" style="grid-column: 1 / -1; display: none;" id="aiDiagnosticsCard">
+                    <div class="metric-header">
+                        <div class="metric-icon" style="color: #f72585; background: rgba(247, 37, 133, 0.1)">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                        </div>
+                        <span class="metric-badge badge-warning" style="background: rgba(247, 37, 133, 0.2); color: #f72585;">AIOps Agent Active</span>
+                    </div>
+                    <h3 class="metric-title">Auto-Diagnostics & Remediation</h3>
+                    <div class="ai-content">
+                        <p id="aiDiagnosisText" style="color: #f0f4f8; font-size: 14px; margin-bottom: 12px; font-weight: 500;">Analyzing anomaly...</p>
+                        <pre style="background: #0f172a; padding: 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.05); overflow-x: auto;"><code id="aiScriptCode" style="color: #4cc9f0; font-family: 'JetBrains Mono', monospace; font-size: 12px;">// Waiting for AI response...</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- API Playground -->
+        <section class="section" id="playground">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16,18 22,12 16,6"/><polyline points="8,6 2,12 8,18"/></svg>
+                    API Playground
+                </h2>
+            </div>
+            <div class="playground glass-card">
+                <div class="playground-grid">
+                    <!-- Request Panel -->
+                    <div class="playground-panel">
+                        <h3 class="panel-title">Request</h3>
+                        <div class="input-group">
+                            <label class="input-label">Endpoint</label>
+                            <select class="input-select" id="endpointSelect">
+                                <option value="detect">POST /api/v1/detect — Anomaly Detection</option>
+                                <option value="forecast">POST /api/v1/forecast — Forecasting</option>
+                                <option value="analyze">POST /api/v1/analyze — Full Analysis</option>
+                                <option value="health">GET /api/v1/model/health — Model Health</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">API Key</label>
+                            <input type="text" class="input-text" id="apiKeyInput" value="neuralshield-dev-key-2024" placeholder="Enter API key">
+                        </div>
+                        <div class="input-group" id="bodyGroup">
+                            <label class="input-label">Request Body (JSON)</label>
+                            <textarea class="input-textarea" id="requestBody" rows="8" spellcheck="false">{
+  "values": [50.1, 51.3, 49.8, 52.1, 50.5, 48.9, 51.7, 50.2, 49.5, 85.0, 51.1, 50.8, 49.2, 51.4, 50.6, 48.7, 52.3, 50.1, 49.8, 51.0, 50.3, 49.1, 51.5, 50.7, 48.5, 52.0, 50.4, 49.6, 51.2, 50.9]
+}</textarea>
+                        </div>
+                        <button class="btn btn-primary" id="btnSendRequest">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9"/></svg>
+                            Send Request
+                        </button>
+                    </div>
+
+                    <!-- Response Panel -->
+                    <div class="playground-panel">
+                        <div class="response-header">
+                            <h3 class="panel-title">Response</h3>
+                            <span class="response-status" id="responseStatus"></span>
+                        </div>
+                        <div class="response-time" id="responseTime"></div>
+                        <pre class="response-body" id="responseBody"><code>// Response will appear here...</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Architecture Section -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    System Architecture
+                </h2>
+            </div>
+            <div class="arch-grid">
+                <div class="arch-card glass-card">
+                    <div class="arch-icon" style="--accent: #06d6a0">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                    </div>
+                    <h3>Ensemble ML Engine</h3>
+                    <p>Isolation Forest + LSTM Autoencoder working in concert for robust anomaly detection with weighted scoring.</p>
+                </div>
+                <div class="arch-card glass-card">
+                    <div class="arch-icon" style="--accent: #6c63ff">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="23,6 13.5,15.5 8.5,10.5 1,18"/><polyline points="17,6 23,6 23,12"/></svg>
+                    </div>
+                    <h3>XGBoost Forecaster</h3>
+                    <p>Auto-engineered lag features, rolling statistics, and momentum indicators for accurate time-series prediction.</p>
+                </div>
+                <div class="arch-card glass-card">
+                    <div class="arch-icon" style="--accent: #f72585">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    </div>
+                    <h3>Dockerized Microservice</h3>
+                    <p>Multi-stage Docker build with health checks, non-root user, and optimized image size for production deployment.</p>
+                </div>
+                <div class="arch-card glass-card">
+                    <div class="arch-icon" style="--accent: #4cc9f0">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3>CI/CD Pipeline</h3>
+                    <p>GitHub Actions with 4-stage pipeline: Lint → Test → Docker Build → Auto-deploy to Render cloud.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="brand-text">NeuralShield<span class="brand-ai">AI</span></span>
+                <p>Intelligent Anomaly Detection & Predictive Analytics</p>
+            </div>
+            <div class="footer-links">
+                <a href="/docs" target="_blank">API Documentation</a>
+                <a href="/redoc" target="_blank">ReDoc</a>
+                <a href="https://github.com" target="_blank">GitHub</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 NeuralShield AI. Built with FastAPI, scikit-learn & TensorFlow.</p>
+        </div>
+    </footer>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

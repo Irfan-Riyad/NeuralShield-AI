@@ -1,0 +1,38 @@
+{
+  "n_lags": 12,
+  "forecast_horizon": 24,
+  "is_trained": true,
+  "training_date": "2026-05-02T11:40:03.754720",
+  "metrics": {
+    "mae": 0.6156345320800408,
+    "rmse": 0.9092785235021584,
+    "training_samples": 3990,
+    "test_samples": 998,
+    "training_date": "2026-05-02T11:40:03.754720"
+  },
+  "feature_names": [
+    "lag_1",
+    "lag_2",
+    "lag_3",
+    "lag_4",
+    "lag_5",
+    "lag_6",
+    "lag_7",
+    "lag_8",
+    "lag_9",
+    "lag_10",
+    "lag_11",
+    "lag_12",
+    "rolling_mean_3",
+    "rolling_std_3",
+    "rolling_mean_6",
+    "rolling_std_6",
+    "rolling_mean_12",
+    "rolling_std_12",
+    "momentum_3",
+    "momentum_6",
+    "ema_6",
+    "ema_12"
+  ],
+  "has_xgboost": true
+}

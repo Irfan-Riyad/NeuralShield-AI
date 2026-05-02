@@ -1,0 +1,25 @@
+# render.yaml - Render Blueprint
+# Deploy with: https://render.com/deploy
+
+services:
+  - type: web
+    name: neuralshield-ai
+    runtime: python
+    region: oregon
+    plan: free
+    buildCommand: |
+      pip install -r requirements.txt && python -m app.ml.train_pipeline
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: API_KEY
+        generateValue: true
+      - key: MODEL_VERSION
+        value: v1.0.0
+      - key: LOG_LEVEL
+        value: info
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: PYTHON_VERSION
+        value: "3.11.0"
+    healthCheckPath: /health
+    autoDeploy: true
